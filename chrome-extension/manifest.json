@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "News Bias Analyzer",
+  "version": "1.0.0",
+  "description": "AI-powered analysis of news articles for bias, emotional framing, and fact vs opinion",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Analyze Article"
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
